@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App Landing Page</title>
+    <link rel="stylesheet" href="stl.css"> <!-- You can link your CSS file here -->
+    <style>
+    /* Reset some default styles */
+body, h1, h2, p, ul, li, a, img {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #007BFF;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+header h1 {
+    font-size: 36px;
+}
+
+header p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Hero section */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.hero-text h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.hero-text p {
+    font-size: 18px;
+    color: #777;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Features section */
+.features {
+    background-color: #fff;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.feature {
+    margin-bottom: 40px;
+}
+
+.feature img {
+    max-width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.feature h3 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    font-size: 18px;
+    color: #777;
+}
+
+/* CTA section */
+.cta {
+    background-color: #007BFF;
+    color: #fff;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.cta h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.cta p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #fff;
+    color: #007BFF;
+    font-size: 24px;
+    padding: 10px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #0056b3;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 20px 0;
+    }
+
+    .hero-text h2 {
+        font-size: 24px;
+    }
+
+    .hero-image img {
+        max-width: 80%;
+    }
+
+    .features h2 {
+        font-size: 28px;
+    }
+
+    .feature img {
+        max-width: 80px;
+    }
+
+    .feature h3 {
+        font-size: 20px;
+    }
+
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .cta p {
+        font-size: 18px;
+    }
+
+    .cta-button {
+        font-size: 20px;
+        padding: 10px 20px;
+    }
+}
+</style>
+
+</head>
+<body>
+    <header>
+        <!--<img src="C:\Users\varip\OneDrive\Desktop\mini_proj\pic5.2.jpg" alt=" "> -->
+
+        <h1>Welcome to Clockwork Focus</h1>
+        <p>Precision productivity with pomodoro and to-do list</p>
+    </header>
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Get Started</h2>
+            <p>Start managing your time effectively and increase productivity.</p>
+            <img src="https://www.muralunique.com/wp-content/uploads/2020/02/1632_V.jpg" alt="" width="200" 
+            height="200">
+        </div>
+        <div class="hero-image">
+            <!-- Insert an image related to your To-Do app -->
+           
+        </div>
+    </section>
+    <section class="features">
+        <h2>Features</h2>
+        <div class="feature">
+            <img src="https://flow-e.com/wp-content/uploads/bfi_thumb/Google-task-list-379tmv50jkyo35v5zqpoui.png" alt=" " width="500" 
+            height="700">
+            <h3>Task Management</h3>
+            <p>Easily create, edit, and organize your tasks.</p>
+        </div>
+        <div class="feature">
+            <img src="https://miro.medium.com/v2/resize:fit:1400/1*KkcC8lvG5LbhN4hGdeEpvg.jpeg" alt=" " width="900" 
+            height="900">
+            <h3>Pomodoro Timer</h3>
+            <p> manage your time and set priorities to focus on what matters most.Stay focus and productive</p>
+        </div>
+        
+    </section>
+    <section class="cta">
+        <h2>Ready to Get Started?</h2>
+        <p>Sign up now and stay organized.</p>
+        
+        <form action="/login?_method=POST" method="POST">
+            <button class="cta-button" type="submit"  >Login</button>
+           
+          </form>
+    </section>
+    <footer>
+        <p>&copy; 2023  clockwork focus</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+			
+			background-image: linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),url(https://png.pngtree.com/thumb_back/fh260/background/20210619/pngtree-colorful-watercolor-splash-company-profile-image_730901.jpg);
+         
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: ;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #profile {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+			text-align: center;
+        }
+
+        /* Profile image styling */
+        #profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        /* Profile info styling */
+        #profile-info {
+            text-align: center;
+        }
+
+        /* Button styling */
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+			
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Profile</h1>
+    </header>
+
+    <div id="profile">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/009/734/564/small/default-avatar-profile-icon-of-social-media-user-vector.jpg"  id="profile-image">
+        <h2 id="profile-name"> <%= username %></h2>
+        <p id="profile-email"><%= email %></p>
+        <p id="profile-bio">Web Developer</p>
+        <button id="edit-button">Edit Profile</button>
+    </div>
+
+    <script>
+        // JavaScript code for profile page functionality here...
+        const editButton = document.getElementById('edit-button');
+        const nameElement = document.getElementById('profile-name');
+        const emailElement = document.getElementById('profile-email');
+        const bioElement = document.getElementById('profile-bio');
+
+        // Function to toggle edit mode
+        function toggleEditMode() {
+            const isEditing = editButton.textContent === 'Edit Profile';
+
+            if (isEditing) {
+                // Enter edit mode
+                editButton.textContent = 'Save Changes';
+                nameElement.contentEditable = true;
+                emailElement.contentEditable = true;
+                bioElement.contentEditable = true;
+            } else {
+                // Save changes and exit edit mode
+                editButton.textContent = 'Edit Profile';
+                nameElement.contentEditable = false;
+                emailElement.contentEditable = false;
+                bioElement.contentEditable = false;
+
+                // Save changes to the server or update data as needed
+            }
+        }
+
+        // Add event listener to the Edit button
+        editButton.addEventListener('click', toggleEditMode);
+    </script>
+</body>
+</html>
+-->

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="pm.css">
+    <title>Customizable Pomodoro Timer</title>
+</head>
+<style>
+    /* Reset some default styles */
+/*body, h1, button, label, input {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}*/
+body {
+    font-family: Arial,sans-serif;
+    text-align: center;
+    font-size: x-large;
+    width: 100%;
+	  height: 100vh;
+	  background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url(https://newrelic.com/sites/default/files/styles/og_image/public/2021-04/pomodoro-timer.jpg?h=a68e76a0&itok=KWijElNp.jpg);
+    background-size: cover;
+background-position: center;
+  }
+  h1 {
+    color: #fcfafa;
+  }
+  #timer {
+    font-size: 48px;
+    margin-top: 20px;
+    color: white;
+  }
+  button{
+	width: 200px;
+	padding: 15px 0;
+	text-align: center;
+	margin: 20px 10px;
+	border-radius: 25px;
+	font-weight: bold;
+	border: 2px solid #ec2839;
+	background: transparent;
+	color: #fff;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+}
+
+  button:disabled {
+    background-color: #c8c7c7;
+    cursor: not-allowed;
+  }
+span{
+	background: #ec2839;
+	height: 100%;
+	width: 0;
+	border-radius: 25px;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	z-index: -1;
+	transition: 0.5s;
+}
+button:hover span{
+	width: 100%;
+	
+}
+button:hover{
+	border: none;
+}
+label {
+  color: white;
+  padding: 8px;
+}
+/* Style the container 
+.pomodoro-container {
+    text-align: center;
+    background-color: #db7b7b;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    margin: 0 auto;
+}
+*/
+h1 {
+    color: #fffefe;
+}
+
+/* Style the input fields */
+input[type="number"] {
+    width: 50px;
+    padding: 5px;
+    border: 1px solid #716363;
+    border-radius: 5px;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+/* Style the timer display */
+#timer {
+    font-size: 48px;
+    margin-top: 20px;
+    color: white;
+}
+
+/* Style the message container */
+#message-container {
+    font-size: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* Style the buttons 
+button {
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+*/
+</style>
+<body>
+    <div class="pomodoro-container">
+        <h1>Pomodoro Timer</h1>
+        <div>
+            <div id="timer">25:00</div>
+
+            <label for="work-time">Work Time (minutes):</label>
+            <input type="number" id="work-time" min="1" value="25">
+        </div>
+        <div>
+            <label for="break-time">Break Time (minutes):</label>
+            <input type="number" id="break-time" min="1" value="5">
+        </div>
+        
+        <div id="message-container"></div> <!-- Container for the message -->
+        <button id="start-button" onclick="startPomodoro()">Start</button>
+        <button onclick="resetPomodoro()">Reset</button>
+    </div>
+
+    <script>
+        const workTimeInput = document.getElementById('work-time');
+const breakTimeInput = document.getElementById('break-time');
+const timer = document.getElementById('timer');
+const messageContainer = document.getElementById('message-container'); // Reference to the message container
+const startButton = document.getElementById('start-button'); // Reference to the start button
+let countdownInterval;
+let isWorkTime = true;
+
+function updateTimerDisplay(minutes, seconds) {
+    timer.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function speak(text) {
+    const synth = window.speechSynthesis;
+    const utterance = new SpeechSynthesisUtterance(text);
+    synth.speak(utterance);
+}
+function toggleStartButtonState(disabled) {
+    startButton.disabled = disabled;
+}
+function startPomodoro() {
+    toggleStartButtonState(true); // Enable the start button when the timer finishes
+    const workTime = parseInt(workTimeInput.value, 10);
+    const breakTime = parseInt(breakTimeInput.value, 10);
+
+    let minutes = isWorkTime ? workTime : breakTime;
+    let seconds = 0;
+
+    countdownInterval = setInterval(() => {
+        if (minutes === 0 && seconds === 0) {
+            clearInterval(countdownInterval);
+            if (isWorkTime) {
+                displayMessage('Take a break!'); // Display the message
+                speak('Take a break!'); // Speak the message
+            } else {
+                displayMessage('Get back to work!'); // Display the message
+                speak('Get back to work!'); // Speak the message
+            }
+            isWorkTime = !isWorkTime;
+            
+            startPomodoro(); // Start the next session automatically
+        } else {
+            if (seconds === 0) {
+                minutes--;
+                seconds = 59;
+            } else {
+                seconds--;
+            }
+            updateTimerDisplay(minutes, seconds);
+        }
+    }, 1000);
+}
+
+function resetPomodoro() {
+    clearInterval(countdownInterval);
+    const workTime = parseInt(workTimeInput.value, 10);
+    updateTimerDisplay(workTime, 0);
+    isWorkTime = true;
+    displayMessage(''); // Clear the message when resetting
+    toggleStartButtonState(false); // Enable the start button when the timer is reset
+}
+
+function displayMessage(message) {
+    messageContainer.innerText = message; // Update the message container's text
+}
+
+    </script>
+</body>
+</html>
